@@ -1,160 +1,458 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BABAK PENYISIHAN KMSN2</title>
+    <title>BABAK PENYISIHAN KMSN-2 | AIS INSTITUTE</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
         body {
-            font-family: Arial, sans-serif;
-            text-align: center;
-            background-color: #f4f6f9;
-            padding: 50px 20px;
+            margin: 0;
+            padding: 40px 16px 20px;
+            font-family: 'Inter', Arial, sans-serif;
+            background: #f3f6fb;
+            color: #202b3c;
         }
+
         .container {
-            background: white;
-            max-width: 500px;
+            max-width: 680px;
             margin: auto;
-            padding: 30px;
-            border-radius: 10px;
-            box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+            padding: 38px 35px;
+            background: white;
+            border-radius: 18px;
+            box-shadow: 0 8px 30px rgba(30, 60, 100, 0.08);
         }
+
+        /* HEADER */
+
+        .header {
+            margin-bottom: 32px;
+        }
+
         h1 {
+            font-size: clamp(27px, 5vw, 39px);
+            line-height: 1.35;
             font-weight: 800;
+            margin: 0;
+            letter-spacing: -1px;
         }
-        .judul-hitam { color: #222222; }
+
+        .judul-hitam {
+            color: #202b3c;
+        }
+
         .huruf-k { color: #2196F3; }
         .huruf-m { color: #E53935; }
         .huruf-s { color: #F9C80E; }
         .huruf-n { color: #43A047; }
-        .huruf-strip { color: #222222; }
+        .huruf-strip { color: #202b3c; }
         .huruf-2 { color: #43A047; }
-        
+
+        .subtitle {
+            color: #7b8798;
+            font-size: 13px;
+            margin-top: 9px;
+            letter-spacing: 0.5px;
+        }
+
+        /* PENCARIAN */
+
+        .search-section {
+            margin-bottom: 30px;
+        }
+
+        .search-section label {
+            display: block;
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 13px;
+        }
+
+        .search-box {
+            position: relative;
+        }
+
         input[type="text"] {
-            width: 80%;
-            padding: 10px;
-            margin-top: 15px;
-            border: 1px solid #ccc;
-            border-radius: 5px;
+            width: 100%;
+            padding: 16px 18px;
+            border: 1px solid #dce3ed;
+            border-radius: 10px;
+            font-size: 15px;
+            font-family: inherit;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        input[type="text"]:focus {
+            border-color: #1677e8;
+            box-shadow: 0 0 0 3px rgba(22,119,232,0.10);
         }
 
         #saranNama {
-            width: 80%;
-            margin: 0 auto;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            z-index: 10;
             text-align: left;
+            background: white;
+            border-radius: 0 0 10px 10px;
+            overflow: hidden;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.10);
         }
 
         .saran-item {
-            background: white;
-            padding: 10px;
-            border: 1px solid #ddd;
-            border-top: none;
+            padding: 12px 15px;
+            border-bottom: 1px solid #edf0f5;
             cursor: pointer;
+            font-size: 14px;
         }
 
         .saran-item:hover {
-            background-color: #f0f0f0;
-        }
-        
-        button {
-            padding: 10px 20px;
-            background-color: #007bff;
-            color: white;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            margin-top: 10px;
-        }
-        button:hover {
-            background-color: #0056b3;
+            background: #f0f6ff;
         }
 
-        .info-title {
-            font-weight: bold;
-            margin-top: 25px;
-            font-size: 16px;
+        .btn-cari {
+            width: 100%;
+            padding: 14px;
+            margin-top: 15px;
+            border: none;
+            border-radius: 9px;
+            background: #1677e8;
+            color: white;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
         }
-        .info-detail {
-            margin: 5px 0;
+
+        .btn-cari:hover {
+            background: #095fc5;
+        }
+
+        /* HASIL PENCARIAN */
+
+        #hasil {
+            text-align: left;
+        }
+
+        .hasil-data {
+            margin: 25px 0;
+            padding: 20px;
+            background: #eff6ff;
+            border: 1px solid #d8e9ff;
+            border-radius: 12px;
+        }
+
+        .hasil-data h2 {
+            color: #1266c3;
+            font-size: 17px;
+            margin: 0 0 16px;
+        }
+
+        .hasil-data p {
+            font-size: 14px;
+            line-height: 1.6;
+            margin: 9px 0;
+            overflow-wrap: anywhere;
+        }
+
+        /* JADWAL */
+
+        .jadwal-section {
+            margin-top: 30px;
+            padding: 22px 18px;
+            background: #f7f9fc;
+            border: 1px solid #e8edf4;
+            border-radius: 13px;
+        }
+
+        .jadwal-title {
+            font-size: 16px;
+            font-weight: 800;
+            color: #263c5b;
+            margin-bottom: 17px;
+        }
+
+        .jadwal-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            padding: 13px 14px;
+            background: white;
+            border-radius: 9px;
+            margin-top: 9px;
             font-size: 14px;
         }
+
+        .jadwal-item strong {
+            color: #263c5b;
+        }
+
+        .jadwal-item span {
+            color: #1677e8;
+            font-weight: 700;
+            text-align: right;
+        }
+
+        /* TOMBOL LINK */
+
+        .link-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 22px;
+        }
+
         .btn-link {
-            display: inline-block;
-            margin-top: 15px;
-            padding: 8px 15px;
-            background-color: #28a745;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            min-height: 54px;
+            padding: 12px;
+            background: #239d55;
             color: white;
             text-decoration: none;
-            border-radius: 5px;
-            font-weight: bold;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 700;
+            line-height: 1.5;
+            transition: 0.2s;
         }
+
         .btn-link:hover {
-            background-color: #218838;
+            background: #187c40;
+            transform: translateY(-2px);
         }
-        .deadline, .contact {
-            margin-top: 15px;
-            font-size: 14px;
+
+        /* KONTAK */
+
+        .contact-section {
+            margin-top: 30px;
+            padding-top: 23px;
+            border-top: 1px solid #edf0f5;
+        }
+
+        .contact-title {
+            font-size: 12px;
+            color: #8993a2;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .contact-card {
+            padding: 15px 10px;
+            background: #f7f9fc;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .contact-card strong {
+            display: block;
+            font-size: 13px;
+            margin-bottom: 7px;
+            color: #263c5b;
+        }
+
+        .contact-card span {
+            font-size: 12px;
+            color: #687589;
+            line-height: 1.7;
+        }
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+            color: #8993a2;
+            font-size: 12px;
+            margin-top: 23px;
+            letter-spacing: 0.5px;
+        }
+
+        /* RESPONSIVE HP */
+
+        @media (max-width: 480px) {
+            body {
+                padding: 20px 12px;
+            }
+
+            .container {
+                padding: 28px 19px;
+                border-radius: 14px;
+            }
+
+            .link-section {
+                grid-template-columns: 1fr;
+            }
+
+            .jadwal-item {
+                font-size: 12px;
+            }
+
+            .contact-grid {
+                gap: 8px;
+            }
+
+            .contact-card {
+                padding: 13px 5px;
+            }
+
+            .contact-card span {
+                font-size: 11px;
+            }
         }
     </style>
 </head>
+
 <body>
 
-    <div class="container">
+<div class="container">
+
+    <!-- HEADER -->
+    <div class="header">
         <h1>
             <span class="judul-hitam">BABAK PENYISIHAN</span><br>
             <span class="huruf-k">K</span><span class="huruf-m">M</span><span class="huruf-s">S</span><span class="huruf-n">N</span><span class="huruf-strip">-</span><span class="huruf-2">2</span>
         </h1>
-        <p>Masukkan Nama Peserta:</p>
-        <input type="text" id="searchInput" placeholder="Contoh: AZALEA">
-        <div id="saranNama"></div>
-        <br>
-        <button onclick="cariData()">Cari Data</button>
-        
-        <div id="hasil"></div>
 
-        <!-- Info Babak Penyisihan -->
-        <div class="info-title">
-            🥇✨ JADWAL PENYISIHAN KMSN-2 27 DESEMBER ✨🥇
+        <div class="subtitle">AIS INSTITUTE | KOMPETISI NASIONAL 2026</div>
+    </div>
+
+    <!-- PENCARIAN PESERTA -->
+    <div class="search-section">
+
+        <label for="searchInput">Masukkan Nama Peserta</label>
+
+        <div class="search-box">
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Contoh: AZALEA"
+                autocomplete="off"
+            >
+
+            <div id="saranNama"></div>
         </div>
-        <div class="info-detail">
-            📐 MATH: 07.30-08.30 WIB
+
+        <button class="btn-cari" onclick="cariData()">
+            🔍 CARI DATA PESERTA
+        </button>
+
+    </div>
+
+    <!-- HASIL PENCARIAN -->
+    <div id="hasil"></div>
+
+    <!-- JADWAL PENYISIHAN -->
+    <div class="jadwal-section">
+
+        <div class="jadwal-title">
+            🏆 JADWAL PENYISIHAN KMSN-2
+            <br>
+            <small>27 DESEMBER 2026</small>
         </div>
-        <div class="info-detail">
-            🔤 SAINS: 09.00-10.00 WIB
+
+        <div class="jadwal-item">
+            <strong>📐 MATH</strong>
+            <span>07.30–08.30 WIB</span>
         </div>
-        
-        
-       <!-- Tombol / Link Juknis -->
-        <a href="https://drive.google.com/file/d/1qX2NTXQK2npCaHk57BOY5SBCo465ZR00/view?usp=sharing" 
-            class="btn-link" 
-            target="_blank">
-            📄 Baca Juknis BP KMSN2
+
+        <div class="jadwal-item">
+            <strong>🔤 SAINS</strong>
+            <span>09.00–10.00 WIB</span>
+        </div>
+
+    </div>
+
+    <!-- LINK INFORMASI -->
+    <div class="link-section">
+
+        <a
+            href="https://drive.google.com/file/d/1qX2NTXQK2npCaHk57BOY5SBCo465ZR00/view?usp=sharing"
+            class="btn-link"
+            target="_blank"
+            rel="noopener noreferrer"
+        >
+            📄 BACA JUKNIS BP KMSN2
         </a>
 
-        <!-- Tombol / Link Web Ujian tambahan -->
-        <a href="https://www.e-ujian.com/aisinstitute" 
-            class="btn-link" 
-            target="_blank">
-            🌐 Login CBT AIS Institute
+        <a
+            href="https://www.e-ujian.com/aisinstitute"
+            class="btn-link"
+            target="_blank"
+            rel="noopener noreferrer"
+        >
+            🌐 LOGIN CBT AIS INSTITUTE
         </a>
-        <!-- Contact Person -->
-        <div class="deadline">
-            <strong>Admin Pendaftaran:</strong><br>
-            Miss Ana (0851-5196-5801)
+
+    </div>
+
+    <!-- KONTAK -->
+    <div class="contact-section">
+
+        <div class="contact-title">
+            INFORMASI DAN BANTUAN
         </div>
-        <div class="contact">
-            <strong>Operator Sistem:</strong><br>
-            Miss Yuni (0858-1533-0554)
+
+        <div class="contact-grid">
+
+            <div class="contact-card">
+                <strong>ADMIN PENDAFTARAN</strong>
+                <span>
+                    Miss Ana<br>
+                    0851-5196-5801
+                </span>
+            </div>
+
+            <div class="contact-card">
+                <strong>OPERATOR SISTEM</strong>
+                <span>
+                    Miss Yuni<br>
+                    0858-1533-0554
+                </span>
+            </div>
+
         </div>
     </div>
+
+</div>
+
+<footer>
+    © 2026 AIS INSTITUTE
+</footer>
+
 
 <script>
 let dataPeserta = [];
 
-// Membaca data CSV saat halaman dibuka
+// MEMBACA DATA CSV
 async function loadData() {
     try {
         const response = await fetch("BP KMSN2.csv");
+
+        if (!response.ok) {
+            throw new Error("File CSV tidak ditemukan");
+        }
+
         const csvText = await response.text();
 
         const rows = csvText
@@ -162,7 +460,6 @@ async function loadData() {
             .filter(row => row.trim() !== "");
 
         dataPeserta = rows.slice(1).map(row => {
-            // Menggunakan titik koma (;) sesuai dengan file CSV Anda
             const values = row.split(";");
 
             return {
@@ -174,29 +471,31 @@ async function loadData() {
             };
         });
 
-        console.log("Data berhasil dimuat:", dataPeserta.length, "peserta");
+        console.log("Data berhasil dimuat:", dataPeserta.length);
 
     } catch (error) {
         console.error("CSV tidak dapat dibaca:", error);
     }
 }
 
-// Pencarian nama secara otomatis
-document.getElementById("searchInput").addEventListener("input", function () {
+
+// SARAN NAMA OTOMATIS
+document.getElementById("searchInput")
+.addEventListener("input", function () {
+
     const input = this.value.trim().toLowerCase();
     const saran = document.getElementById("saranNama");
 
     saran.innerHTML = "";
 
-    if (!input) {
-        return;
-    }
+    if (!input) return;
 
     const hasilPencarian = dataPeserta.filter(item =>
         item.nama.toLowerCase().includes(input)
     );
 
     hasilPencarian.slice(0, 10).forEach(peserta => {
+
         const div = document.createElement("div");
         div.className = "saran-item";
 
@@ -213,6 +512,7 @@ document.getElementById("searchInput").addEventListener("input", function () {
         };
 
         saran.appendChild(div);
+
     });
 
     if (hasilPencarian.length === 0) {
@@ -222,31 +522,42 @@ document.getElementById("searchInput").addEventListener("input", function () {
             </div>
         `;
     }
+
 });
 
-// Menampilkan data peserta
+
+// MENAMPILKAN DATA PESERTA
 function tampilkanData(peserta) {
+
     const hasil = document.getElementById("hasil");
 
     hasil.innerHTML = `
-        <div class="hasil-data" style="margin-top:20px; text-align:left; background:#eef7ff; padding:15px; border-radius:8px;">
-            <h2 style="font-size:18px; margin-top:0;">🎉 Data Peserta Ditemukan</h2>
-            <p>🆔 <strong>Username&Password:</strong> ${peserta.id}</p>
+        <div class="hasil-data">
+
+            <h2>🎉 DATA PESERTA DITEMUKAN</h2>
+
+            <p>🆔 <strong>Username & Password:</strong> ${peserta.id}</p>
+
             <p>👤 <strong>Nama:</strong> ${peserta.nama}</p>
-            <p>🏫 <strong>Level:</strong> ${peserta.sekolah}</p>
-            <p>📚 <strong>Asal Sekolah:</strong> ${peserta.level}</p>
+
+            <p>📚 <strong>Level:</strong> ${peserta.level}</p>
+
+            <p>🏫 <strong>Asal Sekolah:</strong> ${peserta.sekolah}</p>
+
             <p>🏆 <strong>Mapel:</strong> ${peserta.mapel}</p>
+
         </div>
     `;
+
 }
 
-// Tombol Cari Data
+
+// TOMBOL CARI DATA
 function cariData() {
+
     const input = document
         .getElementById("searchInput")
-        .value
-        .trim()
-        .toLowerCase();
+        .value.trim().toLowerCase();
 
     const peserta = dataPeserta.find(item =>
         item.nama.toLowerCase() === input ||
@@ -254,20 +565,40 @@ function cariData() {
     );
 
     if (peserta) {
+
         tampilkanData(peserta);
+
+        document.getElementById("saranNama").innerHTML = "";
+
     } else {
-        document.getElementById("hasil").innerHTML =
-            "<p style='color:red; margin-top:15px;'>❌ Data peserta tidak ditemukan.</p>";
+
+        document.getElementById("hasil").innerHTML = `
+            <p style="color:#dc3545; margin-top:15px;">
+                ❌ Data peserta tidak ditemukan.
+            </p>
+        `;
+
     }
+
 }
 
-// Jalankan pembacaan CSV
-loadData();
-</script>
 
-<footer>
-  © 2026 AIS INSTITUTE
-</footer>
+// ENTER UNTUK MENCARI
+document.getElementById("searchInput")
+.addEventListener("keydown", function(event) {
+
+    if (event.key === "Enter") {
+        cariData();
+        document.getElementById("saranNama").innerHTML = "";
+    }
+
+});
+
+
+// MEMUAT CSV
+loadData();
+
+</script>
 
 </body>
 </html>
